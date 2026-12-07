@@ -1,8 +1,9 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
 import { setNotice, setError, clearNoticeAndError } from '../../notice_alert/noticeAlertSlice';
+import { API_URL } from '../../../utils/constant';
 
-const API = 'https://renteaze-d1cc8b293660.herokuapp.com/logout';
+const API = `${API_URL}/logout`;
 
 const sendLogout = createAsyncThunk('user/sendLogout', async (data, { dispatch }) => {
     return await axios.delete(API, data)

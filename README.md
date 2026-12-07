@@ -118,6 +118,18 @@ To run the project, execute the following command:
 npm run dev
 ```
 
+The back-end URL can be configured with the `VITE_API_URL` environment variable:
+
+```bash
+VITE_API_URL=https://your-back-end.example npm run dev
+```
+
+For a persistent local configuration, create a `.env` file in the project root:
+
+```env
+VITE_API_URL=https://your-back-end.example
+```
+
 ### Run tests <a name="tests"></a>
 To run the frontend tests, follow these steps:
 

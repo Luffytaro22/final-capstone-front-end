@@ -1,5 +1,5 @@
 import { createAsyncThunk, createReducer } from "@reduxjs/toolkit";
-import { placesURL } from "../../utils/constant";
+import { API_URL, placesURL } from "../../utils/constant";
 import axios from "axios";
 import { setNotice, setError, clearNoticeAndError } from "../notice_alert/noticeAlertSlice";
 
@@ -19,13 +19,13 @@ export const getPlacesById = createAsyncThunk(GET_PLACES_BY_ID, id => {
 });
 
 export const getDetails = createAsyncThunk(GET_DETAILS, id => {
-  const detailsURL = `https://renteaze-d1cc8b293660.herokuapp.com/places/${id}/details`;
+  const detailsURL = `${API_URL}/places/${id}/details`;
   return axios.get(detailsURL)
     .then((response) => response.data);
 });
 
 export const sendPlaces = createAsyncThunk('placesStore/places/sendPlaces', async (data, { dispatch }) => {
-    return await axios.post(`https://renteaze-d1cc8b293660.herokuapp.com/users/${data.user_id}/places`, data.body)
+    return await axios.post(`${API_URL}/users/${data.user_id}/places`, data.body)
       .then(response => {
         dispatch(clearNoticeAndError());
         dispatch(setNotice('Place created successfully!'));
@@ -39,7 +39,7 @@ export const sendPlaces = createAsyncThunk('placesStore/places/sendPlaces', asyn
 })
 
 export const deletePlace = createAsyncThunk(DELETE_PLACE, data => {
-  const deleteURL = `https://renteaze-d1cc8b293660.herokuapp.com/users/${data.user_id}/places/${data.place_id}`;
+  const deleteURL = `${API_URL}/users/${data.user_id}/places/${data.place_id}`;
   return axios.delete(deleteURL)
   .then(() => data.place_id)
   .catch(error => {
